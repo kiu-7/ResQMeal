@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration - RESQMEAL</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+      }
+      
+      body {
+        margin: 0;
+        color: #fff;
+        background: url("https://plus.unsplash.com/premium_photo-1726729328727-ed63661c8fc3?q=80&w=1096&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat fixed;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+        z-index: -1;
+      }
+      
+      .navbar {
+        width: 100%;
+        max-width: 1200px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 15px 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      
+      .navbar-brand {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #ffd700;
+        letter-spacing: 2px;
+        text-align: center;
+      }
+      
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        width: 100%;
+      }
+      
+      .header-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      
+      .header h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #ffd700;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        margin-bottom: 10px;
+      }
+      
+      .header p {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin-bottom: 25px;
+      }
+      
+      .login-button-container {
+        margin-top: 20px;
+      }
+      
+      .login-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid #ffd700;
+        border-radius: 10px;
+        color: #ffd700;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+      }
+      
+      .login-button:hover {
+        background: rgba(255, 215, 0, 0.2);
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+      }
+      
+      .registration-container {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      
+      .registration-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        flex: 1;
+        min-width: 400px;
+        max-width: 500px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+      
+      .registration-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(255, 215, 0, 0.4);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+      
+      .card-header {
+        margin-bottom: 20px;
+      }
+      
+      .card-header h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #ffd700;
+        margin-bottom: 10px;
+      }
+      
+      .card-header .highlight {
+        background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      
+      .card-description {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.2rem;
+        line-height: 1.5;
+        margin-bottom: 30px;
+        font-weight: 500;
+      }
+      
+      .card-button {
+        width: 100%;
+        height: 55px;
+        background: rgb(32, 180, 32);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .card-button.organization {
+        background: rgb(255, 132, 0);
+      }
+      
+      .card-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: 0.5s;
+      }
+      
+      .card-button:hover::before {
+        left: 100%;
+      }
+      
+      .card-button:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-2px);
+      }
+      
+      .card-button.organization:hover {
+        color: rgb(255, 132, 0);
+        border: 2px solid rgb(255, 132, 0);
+      }
+      
+      .card-button.donor:hover {
+        color: rgb(32, 180, 32);
+        border: 2px solid rgb(32, 180, 32);
+      }
+      
+      .card-icon {
+        font-size: 4rem;
+        color: #ffd700;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+      
+      @media (max-width: 768px) {
+        .registration-container {
+          flex-direction: column;
+          align-items: center;
+        }
+        
+        .registration-card {
+          min-width: 100%;
+          max-width: 400px;
+        }
+        
+        .header h1 {
+          font-size: 2.5rem;
+        }
+        
+        .header p {
+          font-size: 1.1rem;
+        }
+        
+        .navbar {
+          padding: 15px 20px;
+        }
+        
+        .navbar-brand {
+          font-size: 2rem;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .header h1 {
+          font-size: 2rem;
+        }
+        
+        .registration-card {
+          padding: 25px;
+        }
+        
+        .card-header h2 {
+          font-size: 1.6rem;
+        }
+        
+        .login-button {
+          padding: 10px 25px;
+          font-size: 1rem;
+        }
+        
+        .card-description {
+          font-size: 1.1rem;
+        }
+      }
+      
+      .material-symbols-outlined {
+        font-variation-settings:
+        'FILL' 0,
+        'wght' 400,
+        'GRAD' 0,
+        'opsz' 24;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand">RESQMEAL</div>
+    </nav>
+    
+    <div class="header">
+      <div class="header-content">
+        <h1>JOIN OUR MISSION</h1>
+        <p>Choose how you'd like to contribute to fighting hunger in our community</p>
+        <div class="login-button-container">
+          <a href="/donlogin" class="login-button">
+            <span class="material-symbols-outlined">login</span>
+            Already have an account? Login here
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="registration-container">
+      <div class="registration-card">
+        <div class="card-icon">
+          <span class="material-symbols-outlined">business_center</span>
+        </div>
+        <div class="card-header">
+          <h2>For <span class="highlight">Organizations</span></h2>
+        </div>
+        <div class="card-description">
+          Distribute food and serve your community
+        </div>
+        <form action="/orgregister" method="GET" id="orgForm">
+          <button type="submit" class="card-button organization" id="orgButton">
+            <span class="material-symbols-outlined">business_center</span>
+            Register Organization
+          </button>
+        </form>
+      </div>
+      
+      <div class="registration-card">
+        <div class="card-icon">
+          <span class="material-symbols-outlined">volunteer_activism</span>
+        </div>
+        <div class="card-header">
+          <h2>For <span class="highlight">Donors</span></h2>
+        </div>
+        <div class="card-description">
+          Donate food and make a difference
+        </div>
+        <form action="/donregister" method="GET" id="donForm">
+          <button type="submit" class="card-button donor" id="donButton">
+            <span class="material-symbols-outlined">person_add</span>
+            Register as Donor
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <script>
+      // Add hover effects to cards
+      const cards = document.querySelectorAll('.registration-card');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-8px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+      
+      // Handle form submissions with loading states
+      const orgForm = document.getElementById('orgForm');
+      const donForm = document.getElementById('donForm');
+      const orgButton = document.getElementById('orgButton');
+      const donButton = document.getElementById('donButton');
+      
+      orgForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const originalText = orgButton.innerHTML;
+        orgButton.innerHTML = '<span class="material-symbols-outlined">refresh</span> Redirecting...';
+        orgButton.disabled = true;
+        
+        // Allow time for the UI to update, then submit
+        setTimeout(() => {
+          window.location.href = '/orgregister';
+        }, 500);
+      });
+      
+      donForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const originalText = donButton.innerHTML;
+        donButton.innerHTML = '<span class="material-symbols-outlined">refresh</span> Redirecting...';
+        donButton.disabled = true;
+        
+        // Allow time for the UI to update, then submit
+        setTimeout(() => {
+          window.location.href = '/donregister';
+        }, 500);
+      });
+    </script>
+  </body>
+</html>

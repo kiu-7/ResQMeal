@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RESQMEAL</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Dancing+Script:wght@700&family=Pacifico&family=Courgette&display=swap" rel="stylesheet">
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700&display=swap");
+      
+      * {
+        margin: 0%;
+        padding: 0%;
+        box-sizing: border-box;
+        font-family: "Gabarito", cursive;
+      }
+      
+      body {
+        overflow-x: hidden;
+      }
+      
+      .container1 {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                         url("https://media.istockphoto.com/id/524903696/photo/poor-indian-children-asking-for-food-india.jpg?s=612x612&w=0&k=20&c=uAUDyZRdpReAW51hD29W7fOCTDzNrOdHkAdKXErbapU=");
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .header {
+        display: flex;
+        align-items: center;
+        height: 100px;
+        padding: 0 5%;
+        background-color: rgba(0, 0, 0, 0.8);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      }
+      
+      .header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #ffd700;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+      }
+      
+      .hero-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 20px;
+        text-align: center;
+      }
+      
+      .quote {
+        margin-bottom: 50px;
+        text-align: center;
+        max-width: 900px;
+      }
+      
+      .quote-text {
+        font-size: 4.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+        font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        font-style: italic;
+        background: linear-gradient(135deg, #fb4a19 0%, #f36b21 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 30px;
+      }
+      
+      .intro {
+        font-size: 1.4rem;
+        margin-bottom: 40px;
+        max-width: 800px;
+        line-height: 1.6;
+        color: #f0f0f0;
+      }
+      
+      .btn {
+        display: flex;
+        gap: 30px;
+        margin: 60px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      button {
+        height: 60px;
+        width: 220px;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #ffd700 0%, #e6c200 100%);
+        border-radius: 50px;
+        border: none;
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+        color: #000;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: 0.5s;
+      }
+      
+      button:hover::before {
+        left: 100%;
+      }
+      
+      button:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(255, 215, 0, 0.4);
+        background: linear-gradient(135deg, #ffdf33 0%, #ffd700 100%);
+      }
+      
+      .content-section {
+        padding: 100px 5%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      
+      .container2, .container3 {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        gap: 60px;
+      }
+      
+      .container3 {
+        flex-direction: row-reverse;
+      }
+      
+      .info {
+        flex: 1;
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: #333;
+        text-align: left;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+      }
+      
+      .info:hover {
+        transform: translateY(-5px);
+      }
+      
+      .pic {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+      
+      .image {
+        border-radius: 20px;
+        object-fit: cover;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+        max-width: 100%;
+        height: auto;
+      }
+      
+      .image:hover {
+        transform: scale(1.03);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      }
+      
+      .divider {
+        width: 80%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        margin: 40px auto;
+        border: none;
+      }
+      
+      .footer {
+        background: linear-gradient(135deg, #2c3e50 0%, #4a5d69 100%);
+        color: white;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 20px;
+      }
+      
+      .footer h1 {
+        font-size: 2.5rem;
+        color: #ffd700;
+        margin-bottom: 10px;
+      }
+      
+      .footer p {
+        font-size: 1.1rem;
+        color: #e0e0e0;
+        margin: 5px 0;
+      }
+      
+      .footer a {
+        color: #ffd700;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s ease;
+      }
+      
+      .footer a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+      
+      @media (max-width: 968px) {
+        .container2, .container3 {
+          flex-direction: column;
+          text-align: center;
+        }
+        
+        .quote-text {
+          font-size: 3.5rem;
+        }
+        
+        .intro {
+          font-size: 1.2rem;
+        }
+        
+        .info {
+          text-align: center;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 2rem;
+        }
+        
+        .quote-text {
+          font-size: 2.8rem;
+          line-height: 1.3;
+        }
+        
+        .btn {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .quote-text {
+          font-size: 2.2rem;
+        }
+      }
+      
+      .material-symbols-outlined {
+        font-size: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container1">
+      <div class="header">
+        <h1>RESQMEAL</h1>
+      </div>
+      
+      <div class="hero-content">
+        <div class="quote">
+          <div class="quote-text">
+            Nourish with Hope!
+          </div>
+        </div>
+        
+        <div class="intro">
+          <p>
+            Welcome to ResQMeal, where we bridge the gap between abundance
+            and need by connecting surplus food to those who hunger, creating a
+            world where no one goes to bed hungry.
+          </p>
+        </div>
+        
+        <div class="btn">
+          <div>
+            <form action="/signup" method="get">
+              <button id="b1">
+                <span class="material-symbols-outlined">person_add</span>
+                Sign Up
+              </button>
+            </form>
+          </div>
+          <div>
+            <form action="/donlogin" method="get">
+              <button id="b2">
+                <span class="material-symbols-outlined">login</span>
+                Sign In
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="content-section">
+      <div class="container2">
+        <div class="info">
+          <p>
+            Food donation is the act of giving surplus or unused food to
+            individuals or organizations in need, thereby reducing food waste
+            and helping to alleviate hunger. It is a compassionate and
+            sustainable way to ensure that edible food is distributed to those
+            who are less fortunate, promoting social welfare and environmental
+            responsibility. Food donations play a crucial role in addressing
+            food insecurity and supporting communities around the world.
+          </p>
+        </div>
+        <div class="pic">
+          <img
+            src="https://images.unsplash.com/photo-1694286068611-d0c24cbc2cd5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGZvb2QlMjBkb25hdGlvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=1000"
+            alt="Food donation"
+            class="image"
+          />
+        </div>
+      </div>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <div class="content-section">
+      <div class="container3">
+        <div class="pic">
+          <img
+            src="https://images.pexels.com/photos/6994982/pexels-photo-6994982.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+            alt="Food distribution"
+            class="image"
+          />
+        </div>
+        <div class="info">
+          <p>
+            Food donation is a critical practice that redistributes millions of
+            tons of surplus food each year, helping to combat hunger and reduce
+            food waste. By donating food, we not only help those in need but
+            also contribute to environmental sustainability by reducing the
+            amount of food that ends up in landfills. Every donation makes a
+            difference in someone's life.
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <h1>RESQMEAL</h1>
+      <p>Copyright © RESQMEAL, Inc.</p>
+      <p class="p">Helpline</p>
+      <a href="mailto:resqmeal@gmail.com">resqmeal@gmail.com</a>
+    </div>
+  </body>
+</html>

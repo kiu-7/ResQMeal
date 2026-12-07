@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate Grocery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: url("https://i.ibb.co/k2szXKz/bg-img.jpg");
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .overlay {
+      background: rgba(0, 0, 0, 0.7);
+      min-height: 100vh;
+      padding-top: 100px;
+    }
+
+    .form-card {
+      background-color: rgba(255, 255, 255, 0.9);
+      color: black;
+      border-radius: 10px;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-card h2 {
+      color: #333366;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .btn-submit {
+      background-color: rgb(32, 180, 32);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 10px 20px;
+    }
+
+    .btn-submit:hover {
+      background-color: white;
+      color: rgb(32, 180, 32);
+      border: 2px solid rgb(32, 180, 32);
+      transition: 0.3s;
+    }
+
+    .wishlist-badge {
+      background: #ffd700;
+      color: #333;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .wishlist-info {
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid #ffd700;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    .quantity-input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .quantity-input-group input {
+      flex: 2;
+    }
+
+    .quantity-input-group select {
+      flex: 1;
+      max-width: 120px;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">RESQMEAL</a>
+      <div class="d-flex align-items-center">
+        <h5 class="text-light me-3"><%= don_details.Donor_name %></h5>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">MENU</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav">
+            <li><a class="nav-link active" href="/don_home" style="background-color:#666699; border-radius:5px;">Home</a></li>
+            <li><a class="nav-link" href="/don_profile">Profile</a></li>
+            <li><a class="nav-link" href="/don_history">History</a></li>
+            <li><a class="nav-link" href="/logout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="overlay">
+    <div class="form-card">
+      <h2>Grocery Donation Form</h2>
+      
+      <!-- Wish List Info Section -->
+      <div id="wishlistInfo" class="wishlist-info" style="display: none;">
+        <div class="d-flex align-items-center">
+          <span class="material-symbols-outlined text-warning me-2">volunteer_activism</span>
+          <strong>Fulfilling a Specific Need</strong>
+        </div>
+        <p class="mb-1 mt-2" id="wishlistDetails"></p>
+        <small class="text-muted">This form has been pre-filled to match the organization's current need.</small>
+      </div>
+
+      <form action="/donat_grocy_submit" method="post">
+        <div class="mb-3">
+          <label class="form-label">Donation Type</label>
+          <input type="text" class="form-control" name="Donation" value="Grocery" readonly />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Item Name</label>
+          <input type="text" class="form-control" name="item" id="itemInput" required 
+                 placeholder="e.g., Rice, Pulses, Oil, Soap..." />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Quantity</label>
+          <div class="quantity-input-group">
+            <input type="number" class="form-control" name="qty" id="qtyInput" required 
+                   placeholder="Amount" step="0.1" min="0.1" />
+            <select class="form-select" name="qtyUnit" id="qtyUnit">
+              <option value="kg">kg</option>
+              <option value="liters">liters</option>
+              <option value="packets">packets</option>
+              <option value="boxes">boxes</option>
+              <option value="pieces">pieces</option>
+              <option value="bottles">bottles</option>
+              <option value="bags">bags</option>
+              <option value="units">units</option>
+            </select>
+          </div>
+          <small class="text-muted">Please specify the unit of measurement</small>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Select Organization</label>
+          <select class="form-select" name="orgname" id="orgSelect" required>
+            <option value="" disabled selected>-- Select an Organization --</option>
+            <% dataArr.org_data.forEach(org => { %>
+              <option value="<%= org.organization_name %>"><%= org.organization_name %></option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Pickup Address</label>
+          <textarea
+            name="Pickup_Address"
+            class="form-control"
+            placeholder="Enter complete pickup address"
+            required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Contact Number</label>
+          <input
+            type="tel"
+            name="Contact_Number"
+            class="form-control"
+            placeholder="Enter contact number"
+            required
+    >
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn-submit">Submit Donation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Auto-fill if fulfilling a wish list need
+    document.addEventListener('DOMContentLoaded', function() {
+      const fulfillingNeed = localStorage.getItem('fulfillingNeed');
+      if (fulfillingNeed) {
+        try {
+          const need = JSON.parse(fulfillingNeed);
+          
+          // Show wishlist info section
+          const wishlistInfo = document.getElementById('wishlistInfo');
+          const wishlistDetails = document.getElementById('wishlistDetails');
+          
+          wishlistInfo.style.display = 'block';
+          wishlistDetails.textContent = `Fulfilling ${need.orgName}'s need: ${need.item} (${need.quantity})`;
+
+          // Try to auto-select the organization
+          const orgSelect = document.getElementById('orgSelect');
+          if (orgSelect) {
+            for (let i = 0; i < orgSelect.options.length; i++) {
+              if (orgSelect.options[i].text === need.orgName) {
+                orgSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          
+          // Auto-fill the item
+          const itemInput = document.getElementById('itemInput');
+          if (itemInput) {
+            itemInput.value = need.item;
+          }
+          
+          // Parse quantity and unit from the wishlist quantity
+          const quantityMatch = need.quantity.match(/(\d+(?:\.\d+)?)\s*(\w+)/);
+          if (quantityMatch) {
+            const qtyInput = document.getElementById('qtyInput');
+            const unitSelect = document.getElementById('qtyUnit');
+            
+            if (qtyInput) qtyInput.value = quantityMatch[1];
+            if (unitSelect) {
+              const unit = quantityMatch[2].toLowerCase();
+              // Map common units to available options
+              const unitMap = {
+                'kg': 'kg', 'kgs': 'kg', 'kilogram': 'kg', 'kilograms': 'kg',
+                'l': 'liters', 'litre': 'liters', 'litres': 'liters', 'liter': 'liters',
+                'packet': 'packets', 'pkt': 'packets', 'pkts': 'packets',
+                'box': 'boxes', 'bx': 'boxes',
+                'piece': 'pieces', 'pc': 'pieces', 'pcs': 'pieces',
+                'bottle': 'bottles', 'bag': 'bags', 'unit': 'units'
+              };
+              
+              const mappedUnit = unitMap[unit] || unit;
+              for (let i = 0; i < unitSelect.options.length; i++) {
+                if (unitSelect.options[i].value === mappedUnit) {
+                  unitSelect.selectedIndex = i;
+                  break;
+                }
+              }
+            }
+          }
+          
+          // Clear the stored need after use
+          localStorage.removeItem('fulfillingNeed');
+          
+        } catch (error) {
+          console.error('Error processing wishlist need:', error);
+        }
+      }
+    });
+
+    // Add common grocery items suggestion
+    document.getElementById('itemInput').addEventListener('focus', function() {
+      this.setAttribute('list', 'grocerySuggestions');
+    });
+
+    // Create datalist for grocery suggestions
+    const groceryDatalist = document.createElement('datalist');
+    groceryDatalist.id = 'grocerySuggestions';
+    const groceryItems = [
+      'Rice', 'Wheat', 'Flour', 'Lentils', 'Pulses',
+      'Cooking Oil', 'Sugar', 'Salt', 'Tea', 'Coffee',
+      'Biscuits', 'Soap', 'Shampoo', 'Toothpaste', 'Toothbrush',
+      'Detergent', 'Sanitary Pads', 'Diapers', 'Milk Powder',
+      'Spices', 'Canned Food', 'Noodles', 'Cereals'
+    ];
+    
+    groceryItems.forEach(item => {
+      const option = document.createElement('option');
+      option.value = item;
+      groceryDatalist.appendChild(option);
+    });
+    
+    document.body.appendChild(groceryDatalist);
+  </script>
+</body>
+</html>

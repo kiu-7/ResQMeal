@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organization Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <style>
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #2c2c2c;
+      background: url("https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=1600&q=80") center/cover fixed no-repeat;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.8) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #ffd700 !important;
+      letter-spacing: 1px;
+    }
+
+    .firstcon {
+      margin-top: 6%;
+      display: flex;
+      justify-content: center;
+      height: 600px;
+    }
+
+    .maincon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+      margin: 5%;
+      padding: 4% 3%;
+      background-color: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    .head {
+      width: 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #222;
+    }
+
+    .h1, .h2 {
+      font-size: 300%;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #333;
+    }
+
+    .slogan {
+      margin-top: 5%;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    h2 {
+      color: #222;
+      font-weight: bold;
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    .connn {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+      margin: 1% 5%;
+      padding: 2%;
+      background-color: rgba(255,255,255,0.85);
+      border-radius: 10px;
+      flex-wrap: wrap;
+      transition: 0.3s ease;
+    }
+
+    .connn:hover {
+      transform: scale(1.01);
+      box-shadow: rgba(0,0,0,0.4) 0px 8px 18px;
+    }
+
+    .one-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .one-item-one {
+      box-shadow: 1px 1px 3px gray;
+      padding: 0.5% 5%;
+      border-radius: 5px;
+      background-color: #f8f8f8;
+      display: flex;
+      flex-direction: column;
+      color: #333;
+    }
+
+    .one-btn {
+      height: 40px;
+      width: 130px;
+      color: white;
+      background-color: #333;
+      border-radius: 5px;
+      border: none;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .one-btn:hover {
+      background-color: #ffd700;
+      color: #000;
+      border: 2px solid #555;
+    }
+
+    label, p, span {
+      color: #333;
+    }
+
+    select {
+      border-radius: 5px;
+      border: 1px solid #999;
+      padding: 3px 6px;
+      background-color: #fff;
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: 0.3s;
+      z-index: 10;
+    }
+
+    .delete-btn:hover {
+      background: #c82333;
+      transform: scale(1.1);
+    }
+    .bottomcon p {
+  color: #333 !important;
+}
+
+.connn p, .connn span, .connn label {
+  color: #333 !important;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">RESQMEAL</a>
+      <div class="con">
+        <h3 class="navbar-toggler" style="border:none; color: #fff;"><%= name %></h3>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">MENU</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="/org_home" style="background-color: #ffd700; color: black; border-radius: 5px; padding-left: 20px;">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/org_profile">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="/org_history">History</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/logout">Logout</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="firstcon">
+    <div class="maincon">
+      <div class="head">
+        <h1 class="h1">ResQMeal</h1>
+        <p class="slogan">"Give a meal. Share a smile."</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0?auto=format&fit=crop&q=80&w=600" alt="Food donation" height="100%" width="50%" style="border-radius: 10px;" />
+    </div>
+  </div>
+
+    <div class="bottom">
+    <h2 style="margin-left:5%; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Donation Requests:</h2>
+    <div class="bottomcon" id="donationList">
+      <% if(dataArr.org_his_data.length === 0){ %>
+        <div class="text-center py-4" style="color: white;">
+          <p>No pending donation requests.</p>
+          <small class="text-muted">New donation requests will appear here automatically</small>
+        </div>
+      <% } else { %>
+        <% for(let i = 0; i < dataArr.org_his_data.length; i++){ %>
+          <% const d = dataArr.org_his_data[i]; %>
+          <div class="connn" id="donation-<%= d.OrderId %>">
+            <% if(d.Status === "Pending"){ %>
+              <button class="delete-btn" onclick="handleDelete('<%= d.OrderId %>')" title="Delete Request">×</button>
+            <% } %>
+            
+            
+<div style="flex: 1;">
+    <p><b>Donor Name:</b> <%= d.DonorName || "Not available" %></p>
+
+    <p><b>Donor Email:</b> <%= d.DonorEmail || "Not available" %></p>
+
+    <p><b>Donor Address:</b> <%= d.DonorAddress || "Address not available" %></p>
+
+    <!-- Pickup coordination details -->
+    <p><b>Pickup Location:</b>
+        <%= d.Pickup_Address || d.DonorAddress || "Address not available" %>
+    </p>
+
+    <p><b>Contact Number:</b>
+        <%= d.Contact_Number || "Not available" %>
+    </p>
+
+    <% if (d.Status === "Accepted") { %>
+        <p>
+            <b>Contact Donor:</b>
+            <% if (d.Contact_Number) { %>
+                <a href="tel:<%= d.Contact_Number %>">Call Donor</a>
+            <% } else { %>
+                Not available
+            <% } %>
+        </p>
+    <% } %>
+
+    <p><b>Donation Type:</b> <%= d.Donation %></p>
+    <p><b>Item:</b> <%= d.ItemName || d.Item || "Not specified" %></p>
+    <p><b>Quantity:</b> <%= d.Quantity || "Not specified" %></p>
+    <p><b>Date:</b> <%= d.Date %></p>
+    <p><b>Status:</b>
+        <span class="badge
+            <%= d.Status === 'Pending' ? 'bg-warning' :
+                d.Status === 'Accepted' ? 'bg-info' : 'bg-success' %>">
+            <%= d.Status %>
+        </span>
+    </p>
+
+    <% if(d.Collection_Time && d.Collection_Time !== "Not specified"){ %>
+    <p><b>Collection Time:</b> <%= d.Collection_Time %></p>
+<% } %>
+</div>
+</div>
+
+            <div class="donation-action mt-2">
+              <% if(d.Status === "Pending"){ %>
+                <form onsubmit="handleAccept(event, '<%= d.OrderId %>')" class="accept-form d-flex align-items-center gap-2 flex-wrap">
+                  <label style="margin-bottom:0; color: #333;">Collection time:</label>
+                  <select name="time" class="form-select form-select-sm" style="width:150px;" required>
+                    <option value="" selected disabled>Select time</option>
+                    <option value="Within 1 hour">1 hour</option>
+                    <option value="Within 2 hours">2 hours</option>
+                    <option value="Within 3 hours">3 hours</option>
+                    <option value="Within 4 hours">4 hours</option>
+                    <option value="Tomorrow morning">Tomorrow AM</option>
+                    <option value="Tomorrow afternoon">Tomorrow PM</option>
+                  </select>
+                  <button type="submit" class="one-btn">Accept</button>
+                </form>
+              <% } else if(d.Status === "Accepted"){ %>
+                <button class="one-btn" style="background-color:#007bff;" onclick="handleCollect('<%= d.OrderId %>')">
+                  Mark Collected
+                </button>
+              <% } else if(d.Status === 'Collected'){ %>
+                <span class="badge bg-success p-2">Collected ✅</span>
+              <% } %>
+            </div>
+          </div>
+        <% } %>
+      <% } %>
+    </div>
+  </div>
+
+  <script>
+    // Handle Accept button click
+    async function handleAccept(event, orderId) {
+      event.preventDefault();
+      
+      if (!orderId || orderId.trim() === '') {
+        alert('Invalid donation ID');
+        return;
+      }
+      
+      const form = event.target;
+      const time = form.time.value;
+
+      try {
+        const res = await fetch('/donation_accept', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderid: orderId, time: time })
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          const donationDiv = document.getElementById('donation-' + orderId);
+          donationDiv.querySelector('.donation-action').innerHTML = 
+            '<div class="mt-3" style="color: #007bff; font-weight: bold;">Accepted ✅ (Collection: ' + time + ')<button class="one-btn ms-3" style="background-color:#007bff;" onclick="handleCollect(\'' + orderId + '\')">Mark Collected</button></div>';
+        } else {
+          alert('Error: ' + result.msg);
+        }
+      } catch (err) {
+        console.error("Error accepting donation:", err);
+        alert("Server error, please try again later.");
+      }
+    }
+
+    // Handle Collect button click
+    async function handleCollect(orderId) {
+      if (!orderId || orderId.trim() === '') {
+        alert('Invalid donation ID');
+        return;
+      }
+      
+      if (!confirm("Mark this donation as collected?")) return;
+
+      try {
+        const res = await fetch('/donation_collect', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: orderId })
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          const donationDiv = document.getElementById('donation-' + orderId);
+          donationDiv.querySelector('.donation-action').innerHTML = '<span class="badge bg-success">Collected ✅</span>';
+        } else {
+          alert("Error: " + result.msg);
+        }
+      } catch (err) {
+        console.error("Error collecting donation:", err);
+        alert("Server error, please try again later.");
+      }
+    }
+
+    // Handle Delete button click
+    async function handleDelete(orderId) {
+      if (!orderId || orderId.trim() === '') {
+        alert('Invalid donation ID');
+        return;
+      }
+      
+      if (!confirm("Are you sure you want to delete this donation request? This action cannot be undone.")) return;
+
+      try {
+        const res = await fetch('/delete_donation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: orderId })
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          const donationDiv = document.getElementById('donation-' + orderId);
+          if (donationDiv) {
+            donationDiv.style.opacity = '0';
+            setTimeout(() => {
+              donationDiv.remove();
+              const donationList = document.getElementById('donationList');
+              if (donationList.children.length === 0) {
+                donationList.innerHTML = '<p style="margin-left:5%; color:white;">No pending donation requests.</p>';
+              }
+            }, 300);
+          }
+        } else {
+          alert("Error: " + result.msg);
+        }
+      } catch (err) {
+        console.error("Error deleting donation:", err);
+        alert("Server error, please try again later.");
+      }
+    }
+  </script>
+
+  <!-- Notification Bell -->
+<div class="notification-container">
+  <div class="notification-bell" id="notificationBell">
+    <span class="material-symbols-outlined">notifications</span>
+    <span class="notification-count" id="notificationCount">0</span>
+  </div>
+  
+  <div class="notification-panel" id="notificationPanel">
+    <div class="notification-header">
+      <h6>Notifications</h6>
+      <button class="clear-btn" id="clearNotifications">Clear All</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <!-- Notifications will appear here -->
+    </div>
+  </div>
+</div>
+
+<style>
+.notification-container {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  z-index: 1000;
+}
+
+.notification-bell {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 215, 0, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  border: 2px solid white;
+}
+
+.notification-bell:hover {
+  background: #ffd700;
+  transform: scale(1.1);
+}
+
+.notification-bell .material-symbols-outlined {
+  color: #333;
+  font-size: 24px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  display: none;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-panel.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.notification-header h6 {
+  margin: 0;
+  color: #333;
+  font-weight: bold;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.clear-btn:hover {
+  color: #333;
+}
+
+.notification-list {
+  padding: 10px;
+}
+
+.notification-item {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #ffd700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.notification-item.success {
+  border-left-color: #28a745;
+}
+
+.notification-item.warning {
+  border-left-color: #ffc107;
+}
+
+.notification-item.info {
+  border-left-color: #17a2b8;
+}
+
+.notification-message {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 11px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.notification-item.read {
+  opacity: 0.7;
+  background: #f8f9fa;
+}
+
+.empty-notifications {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+</style>
+
+<script>
+class NotificationManager {
+  constructor() {
+    this.userType = window.location.pathname.includes('org') ? 'org' : 'donor';
+    this.storageKey = `${this.userType}_notifications`;
+    this.notifications = JSON.parse(localStorage.getItem(this.storageKey)) || [];
+    this.init();
+  }
+
+  init() {
+    this.render();
+    this.setupEventListeners();
+    this.startPolling();
+  }
+
+  setupEventListeners() {
+    const bell = document.getElementById('notificationBell');
+    const clearBtn = document.getElementById('clearNotifications');
+    
+    if (bell) {
+      bell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.togglePanel();
+      });
+    }
+    
+    if (clearBtn) {
+      clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.clearAll();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.notification-container')) {
+        this.hidePanel();
+      }
+    });
+  }
+
+  togglePanel() {
+    const panel = document.getElementById('notificationPanel');
+    if (panel) {
+      panel.classList.toggle('show');
+    }
+  }
+
+  hidePanel() {
+    const panel = document.getElementById('notificationPanel');
+    if (panel) {
+      panel.classList.remove('show');
+    }
+  }
+
+  addNotification(message, type = 'info') {
+    const notification = {
+      id: Date.now(),
+      message: message,
+      type: type,
+      timestamp: new Date().toLocaleTimeString(),
+      read: false,
+      userType: this.userType
+    };
+
+    this.notifications.unshift(notification);
+    this.save();
+    this.render();
+    this.showDesktopNotification(message);
+  }
+
+  showDesktopNotification(message) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Feeding Hope", { 
+        body: message, 
+        icon: "/favicon.ico"
+      });
+    }
+  }
+
+  markAsRead(id) {
+    const notification = this.notifications.find(n => n.id === id);
+    if (notification) {
+      notification.read = true;
+      this.save();
+      this.render();
+    }
+  }
+
+  clearAll() {
+    this.notifications = [];
+    this.save();
+    this.render();
+  }
+
+  save() {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.notifications));
+    this.updateBadge();
+  }
+
+  updateBadge() {
+    const unreadCount = this.notifications.filter(n => !n.read).length;
+    const badge = document.getElementById('notificationCount');
+    if (badge) {
+      badge.textContent = unreadCount;
+      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+    }
+  }
+
+  render() {
+    const list = document.getElementById('notificationList');
+    if (!list) return;
+    
+    if (this.notifications.length === 0) {
+      list.innerHTML = '<div class="empty-notifications">No notifications yet</div>';
+    } else {
+      list.innerHTML = this.notifications.map(notification => `
+        <div class="notification-item ${notification.type} ${notification.read ? 'read' : ''}" 
+             onclick="notificationManager.markAsRead(${notification.id})">
+          <p class="notification-message">${notification.message}</p>
+          <div class="notification-time">${notification.timestamp}</div>
+        </div>
+      `).join('');
+    }
+    
+    this.updateBadge();
+  }
+
+  startPolling() {
+    // Check for updates every 30 seconds
+    setInterval(() => {
+      this.checkForUpdates();
+    }, 30000);
+
+    // Request notification permission
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+
+    // Initial check
+    this.checkForUpdates();
+  }
+
+  async checkForUpdates() {
+    try {
+      const endpoint = this.userType === 'donor' 
+        ? '/get_donor_notifications' 
+        : '/get_org_notifications';
+      
+      const response = await fetch(endpoint);
+      const serverNotifications = await response.json();
+      
+      // Add new notifications from server
+      serverNotifications.forEach(serverNotif => {
+        const exists = this.notifications.some(localNotif => 
+          localNotif.id === serverNotif.id
+        );
+        
+        if (!exists) {
+          this.addNotification(serverNotif.message, serverNotif.type);
+        }
+      });
+    } catch (error) {
+      console.log('Error checking for updates:', error);
+    }
+  }
+}
+
+// Initialize notification manager
+const notificationManager = new NotificationManager();
+
+// Override existing functions to trigger notifications
+const originalHandleAccept = window.handleAccept;
+window.handleAccept = function(event, orderId) {
+  event.preventDefault();
+  
+  if (!orderId || orderId.trim() === '') {
+    alert('Invalid donation ID');
+    return;
+  }
+  
+  const form = event.target;
+  const time = form.time.value;
+
+  // Find donor name for notification
+  const donationDiv = document.getElementById('donation-' + orderId);
+  const donorName = donationDiv ? donationDiv.querySelector('p:first-child')?.textContent.replace('Donor Name:', '').trim() : 'Donor';
+
+  fetch('/donation_accept', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderid: orderId, time: time })
+  })
+  .then(res => res.json())
+  .then(result => {
+    if (result.success) {
+    donationDiv.nextElementSibling.innerHTML =
+      '<div class="mt-3" style="color: #007bff; font-weight: bold;">Accepted ✅ (Collection: ' 
+      + time +
+      ')<button class="one-btn ms-3" style="background-color:#007bff;" onclick="handleCollect(\'' 
+      + orderId +
+      '\')">Mark Collected</button></div>';
+
+    notificationManager.addNotification(
+      `You accepted donation from ${donorName}. Collection scheduled for ${time}.`,
+      'success'
+    );
+    } else {
+      alert('Error: ' + result.msg);
+    }
+  })
+  .catch(err => {
+    console.error("Error accepting donation:", err);
+    alert("Server error, please try again later.");
+  });
+};
+
+const originalHandleCollect = window.handleCollect;
+window.handleCollect = function(orderId) {
+  if (!orderId || orderId.trim() === '') {
+    alert('Invalid donation ID');
+    return;
+  }
+  
+  if (!confirm("Mark this donation as collected?")) return;
+
+  // Find donor name for notification
+  const donationDiv = document.getElementById('donation-' + orderId);
+  const donorName = donationDiv ? donationDiv.querySelector('p:first-child')?.textContent.replace('Donor Name:', '').trim() : 'Donor';
+
+  fetch('/donation_collect', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ orderId: orderId })
+  })
+  .then(res => res.json())
+  .then(result => {
+    if (result.success) {
+      donationDiv.nextElementSibling.innerHTML =
+      '<span class="badge bg-success">Collected ✅</span>';
+      
+      // Trigger collection notification
+      notificationManager.addNotification(
+        `Donation from ${donorName} has been successfully collected.`,
+        'success'
+      );
+    } else {
+      alert("Error: " + result.msg);
+    }
+  })
+  .catch(err => {
+    console.error("Error collecting donation:", err);
+    alert("Server error, please try again later.");
+  });
+};
+
+// Export for global access
+window.notificationManager = notificationManager;
+</script>
+
+</body>
+</html>

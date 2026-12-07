@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donor Profile</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    body {
+      margin: 0;
+      color: #fff;
+      background: url("https://i.ibb.co/k2szXKz/bg-img.jpg") center/cover no-repeat fixed;
+      min-height: 100vh;
+    }
+
+    .con { 
+      display: flex; 
+      align-items: center; 
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.8) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #ffd700 !important;
+      letter-spacing: 1px;
+    }
+
+    .profile-container {
+      margin-top: 80px;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: calc(100vh - 80px);
+      background-color: rgba(0, 0, 0, 0.55);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: rgba(0,0,0,0.35) 0px 5px 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      max-width: 1000px;
+      width: 90%;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .profile-pic-container {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid #ffd700;
+      object-fit: cover;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+      font-weight: bold;
+    }
+
+    .profile-initial {
+      font-size: 4rem;
+      color: white;
+      font-weight: bold;
+    }
+
+    .edit-btn {
+      width: 200px;
+      height: 45px;
+      background: rgb(32, 180, 32);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover {
+      background: rgba(255,255,255,0.25);
+      color: rgb(32, 180, 32);
+      border: 2px solid rgb(32, 180, 32);
+      transform: translateY(-2px);
+    }
+
+    .profile-stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      min-width: 180px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #e0e0e0;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-name {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 5px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.2);
+      color: #ffd700;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .contact-info {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 20px;
+      border-left: 4px solid #ffd700;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      padding: 10px 0;
+    }
+
+    .contact-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 215, 0, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd700;
+    }
+
+    .contact-details {
+      flex: 1;
+    }
+
+    .contact-label {
+      color: #b0b0b0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    .address-section {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-title {
+      color: #ffd700;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .address-line {
+      color: #e0e0e0;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .profile-content {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .left-column {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .right-column {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    /* Inline Edit Styles */
+    .editable-field {
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .editable-field:hover {
+      background-color: rgba(255, 215, 0, 0.1);
+    }
+
+    .editable-field.editing {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 5px;
+    }
+
+    .edit-icon {
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      margin-left: 10px;
+      font-size: 0.9rem;
+    }
+
+    .editable-field:hover .edit-icon {
+      opacity: 1;
+    }
+
+    .editable-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      border-radius: 5px;
+      color: white;
+      padding: 8px 12px;
+      font-size: inherit;
+    }
+
+    .editable-input:focus {
+      outline: none;
+      border-color: #ffd700;
+      box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .save-btn, .cancel-btn {
+      padding: 5px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .save-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .save-btn:hover {
+      background-color: #218838;
+    }
+
+    .cancel-btn {
+      background-color: #6c757d;
+      color: white;
+    }
+
+    .cancel-btn:hover {
+      background-color: #5a6268;
+    }
+
+    .notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 5px;
+      color: white;
+      font-weight: 500;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateX(100%);
+      transition: all 0.3s ease;
+    }
+
+    .notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .notification.success {
+      background-color: #28a745;
+    }
+
+    .notification.error {
+      background-color: #dc3545;
+    }
+
+    @media (max-width: 768px) {
+      .profile-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .profile-info {
+        text-align: center;
+      }
+      
+      .profile-stats {
+        justify-content: center;
+      }
+      
+      .profile-card {
+        padding: 25px;
+      }
+      
+      .profile-content {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">RESQMEAL</a>
+      <div class="con">
+        <h3 class="navbar-toggler" style="border:none; color:#fff;"><%= don_data.Donor_name %></h3>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">MENU</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/don_home">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/don_profile" style="background-color: #ffd700; color: black; border-radius: 5px; padding-left: 20px;">Profile</a></li>
+            <li class="nav-item"><a class="nav-link active" href="/don_history">History</a></li>
+            <li class="nav-item"><a class="nav-link" href="/logout">Logout</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Notification -->
+  <div id="notification" class="notification"></div>
+
+  <!-- Profile Content -->
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <div class="profile-pic-container">
+          <div class="profile-pic">
+            <span class="profile-initial"><%= don_data.Donor_name ? don_data.Donor_name.charAt(0).toUpperCase() : 'U' %></span>
+          </div>
+          <button class="edit-btn" id="toggleEditMode">
+            <span class="material-symbols-outlined">edit</span>
+            <span id="editModeText">Edit Profile</span>
+          </button>
+        </div>
+
+        <div class="profile-info">
+          <div class="editable-field" data-field="Donor_name">
+            <h1 class="profile-name">
+              <span class="display-value"><%= don_data.Donor_name %></span>
+              <span class="edit-icon material-symbols-outlined">edit</span>
+            </h1>
+            <div class="edit-controls" style="display: none;">
+              <input type="text" class="editable-input" value="<%= don_data.Donor_name %>">
+              <div class="action-buttons">
+                <button class="save-btn">Save</button>
+                <button class="cancel-btn">Cancel</button>
+              </div>
+            </div>
+          </div>
+          <span class="profile-badge">Active Donor</span>
+        </div>
+      </div>
+
+      <div class="profile-content">
+        <div class="left-column">
+          <div class="profile-stats">
+            <div class="stat-card">
+              <div class="stat-number"><%= no_donations %></div>
+              <div class="stat-label">Total Donations</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number"><%= Math.floor(no_donations * 3.5) %></div>
+              <div class="stat-label">Lives Impacted</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <span class="material-symbols-outlined">call</span>
+              </div>
+              <div class="contact-details">
+                <div class="contact-label">Phone Number</div>
+                <div class="editable-field" data-field="ph_no">
+                  <div class="contact-value">
+                    <span class="display-value">+91 <%= don_data.ph_no %></span>
+                    <span class="edit-icon material-symbols-outlined">edit</span>
+                  </div>
+                  <div class="edit-controls" style="display: none;">
+                    <input type="text" class="editable-input" value="<%= don_data.ph_no %>">
+                    <div class="action-buttons">
+                      <button class="save-btn">Save</button>
+                      <button class="cancel-btn">Cancel</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <div class="contact-icon">
+                <span class="material-symbols-outlined">mail</span>
+              </div>
+              <div class="contact-details">
+                <div class="contact-label">Email Address</div>
+                <div class="contact-value"><%= don_data.email %></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="address-section">
+            <h3 class="section-title">
+              <span class="material-symbols-outlined">location_on</span>
+              Delivery Address
+            </h3>
+            
+            <div class="editable-field" data-field="street">
+              <div class="address-line">
+                <span class="display-value"><%= don_data.street %></span>
+                <span class="edit-icon material-symbols-outlined">edit</span>
+              </div>
+              <div class="edit-controls" style="display: none;">
+                <input type="text" class="editable-input" value="<%= don_data.street %>" placeholder="Street Address">
+                <div class="action-buttons">
+                  <button class="save-btn">Save</button>
+                  <button class="cancel-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="editable-field" data-field="city">
+              <div class="address-line">
+                <span class="display-value"><%= don_data.city %></span>
+                <span class="edit-icon material-symbols-outlined">edit</span>
+              </div>
+              <div class="edit-controls" style="display: none;">
+                <input type="text" class="editable-input" value="<%= don_data.city %>" placeholder="City">
+                <div class="action-buttons">
+                  <button class="save-btn">Save</button>
+                  <button class="cancel-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="editable-field" data-field="dist">
+              <div class="address-line">
+                <span class="display-value"><%= don_data.dist %></span>
+                <span class="edit-icon material-symbols-outlined">edit</span>
+              </div>
+              <div class="edit-controls" style="display: none;">
+                <input type="text" class="editable-input" value="<%= don_data.dist %>" placeholder="District">
+                <div class="action-buttons">
+                  <button class="save-btn">Save</button>
+                  <button class="cancel-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="editable-field" data-field="state">
+              <div class="address-line">
+                <span class="display-value"><%= don_data.state %></span>
+                <span class="edit-icon material-symbols-outlined">edit</span>
+              </div>
+              <div class="edit-controls" style="display: none;">
+                <input type="text" class="editable-input" value="<%= don_data.state %>" placeholder="State">
+                <div class="action-buttons">
+                  <button class="save-btn">Save</button>
+                  <button class="cancel-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+            
+            <div class="editable-field" data-field="pincode">
+              <div class="address-line">
+                <span class="display-value"><%= don_data.pincode %></span>
+                <span class="edit-icon material-symbols-outlined">edit</span>
+              </div>
+              <div class="edit-controls" style="display: none;">
+                <input type="text" class="editable-input" value="<%= don_data.pincode %>" placeholder="Pincode">
+                <div class="action-buttons">
+                  <button class="save-btn">Save</button>
+                  <button class="cancel-btn">Cancel</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      let editMode = false;
+      const notification = $('#notification');
+      
+      // Toggle edit mode
+      $('#toggleEditMode').click(function() {
+        editMode = !editMode;
+        if (editMode) {
+          $('#editModeText').text('Cancel Editing');
+          $('.editable-field').addClass('editing');
+          $('.edit-icon').show();
+        } else {
+          $('#editModeText').text('Edit Profile');
+          $('.editable-field').removeClass('editing');
+          $('.edit-controls').hide();
+          $('.display-value').show();
+          $('.edit-icon').hide();
+        }
+      });
+      
+      // Show edit controls when clicking on editable field
+      $('.editable-field').click(function(e) {
+        if (!editMode) return;
+        
+        e.stopPropagation();
+        const $field = $(this);
+        const $display = $field.find('.display-value');
+        const $controls = $field.find('.edit-controls');
+        
+        // Hide all other edit controls
+        $('.edit-controls').not($controls).hide();
+        $('.display-value').not($display).show();
+        
+        // Toggle current field
+        $display.toggle();
+        $controls.toggle();
+        
+        // Focus on input
+        $controls.find('input').focus();
+      });
+      
+      // Save field changes
+      $('.save-btn').click(function(e) {
+        e.stopPropagation();
+        const $button = $(this);
+        const $field = $button.closest('.editable-field');
+        const fieldName = $field.data('field');
+        const $input = $field.find('.editable-input');
+        const newValue = $input.val().trim();
+        const $display = $field.find('.display-value');
+        
+        if (!newValue) {
+          showNotification('Field cannot be empty', 'error');
+          return;
+        }
+        
+        // Show loading state
+        $button.text('Saving...').prop('disabled', true);
+        
+        // Send AJAX request to update profile
+        $.ajax({
+          url: '/don_edit_profile_submit',
+          method: 'POST',
+          data: {
+            field: fieldName,
+            value: newValue
+          },
+          success: function(response) {
+            // Update display value
+            if (fieldName === 'ph_no') {
+              $display.text('+91 ' + newValue);
+            } else {
+              $display.text(newValue);
+            }
+            
+            // Update navbar name if it's the name field
+            if (fieldName === 'Donor_name') {
+              $('.navbar-toggler h3').text(newValue);
+            }
+            
+            // Hide edit controls
+            $field.find('.edit-controls').hide();
+            $display.show();
+            
+            showNotification('Profile updated successfully', 'success');
+          },
+          error: function(xhr, status, error) {
+            showNotification('Error updating profile: ' + error, 'error');
+          },
+          complete: function() {
+            $button.text('Save').prop('disabled', false);
+          }
+        });
+      });
+      
+      // Cancel editing
+      $('.cancel-btn').click(function(e) {
+        e.stopPropagation();
+        const $field = $(this).closest('.editable-field');
+        const $input = $field.find('.editable-input');
+        const originalValue = $field.find('.display-value').text();
+        
+        // Reset input value
+        if ($field.data('field') === 'ph_no') {
+          $input.val(originalValue.replace('+91 ', ''));
+        } else {
+          $input.val(originalValue);
+        }
+        
+        // Hide edit controls
+        $field.find('.edit-controls').hide();
+        $field.find('.display-value').show();
+      });
+      
+      // Show notification
+      function showNotification(message, type) {
+        notification.removeClass('success error').addClass(type).text(message);
+        notification.addClass('show');
+        
+        setTimeout(function() {
+          notification.removeClass('show');
+        }, 3000);
+      }
+      
+      // Close edit controls when clicking outside
+      $(document).click(function() {
+        if (editMode) {
+          $('.edit-controls').hide();
+          $('.display-value').show();
+        }
+      });
+    });
+  </script>
+
+  <!-- Accepted Donations Map Section -->
+<div class="accepted-donations-section mt-5">
+  <h3 class="section-title mb-4">
+    <span class="material-symbols-outlined">location_on</span>
+    Your Accepted Donations
+  </h3>
+  
+  <div class="row">
+    <div class="col-md-6">
+      <div class="accepted-list">
+        <div id="acceptedDonationsList">
+          <div class="text-center py-4">
+            <span class="material-symbols-outlined" style="font-size: 3rem; opacity: 0.5;">pending</span>
+            <p class="mt-2">Loading your accepted donations...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="map-container rounded">
+        <h6 class="mb-3">Organization Locations</h6>
+        <div id="donorMap" style="height: 400px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+          <div class="text-center">
+            <span class="material-symbols-outlined mb-2" style="font-size: 3rem; opacity: 0.5;">map</span>
+            <p>Loading map...</p>
+          </div>
+        </div>
+        <div class="map-legend mt-3">
+          <div class="d-flex align-items-center mb-2">
+            <div class="legend-color bg-success me-2" style="width: 20px; height: 20px; border-radius: 50%;"></div>
+            <small>Organization Location</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.accepted-donation-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #28a745;
+  transition: all 0.3s ease;
+  margin-bottom: 15px;
+}
+
+.accepted-donation-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(5px);
+}
+
+.org-info {
+  background: rgba(255, 215, 0, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+}
+</style>
+
+<!-- Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+// Donor Map Functionality
+$(document).ready(function() {
+  let donorMap = null;
+  let orgMarkers = [];
+  
+  // Initialize map
+  function initDonorMap() {
+    donorMap = L.map('donorMap').setView([20.5937, 78.9629], 5); // Default India view
+    
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(donorMap);
+    
+    loadAcceptedDonations();
+  }
+  
+  // Load donor's accepted donations
+  function loadAcceptedDonations() {
+    $.get('/get_accepted_donations', function(donations) {
+      const donationsList = $('#acceptedDonationsList');
+      
+      if (donations.length === 0) {
+        donationsList.html(`
+          <div class="text-center py-4">
+            <span class="material-symbols-outlined" style="font-size: 3rem; opacity: 0.5;">check_circle</span>
+            <p class="mt-2">No accepted donations yet</p>
+            <small class="text-muted">Your accepted donations will appear here with organization locations</small>
+          </div>
+        `);
+        return;
+      }
+      
+      // Display donations list
+      let donationsHtml = '';
+      donations.forEach(donation => {
+        donationsHtml += `
+          <div class="accepted-donation-card p-3 rounded">
+            <div class="d-flex justify-content-between align-items-start">
+              <div class="flex-grow-1">
+                <h6 class="text-success mb-2">${donation.Donation} Donation</h6>
+                <p class="mb-1"><strong>Item:</strong> ${donation.ItemName}</p>
+                <p class="mb-1"><strong>Quantity:</strong> ${donation.Quantity}</p>
+                <p class="mb-1"><strong>To:</strong> ${donation.Organization}</p>
+                <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success">${donation.Status}</span></p>
+                <p class="mb-1"><strong>Date:</strong> ${donation.Date}</p>
+                ${donation.Collection_Time ? `<p class="mb-1"><strong>Pickup Time:</strong> ${donation.Collection_Time}</p>` : ''}
+                
+                ${donation.orgAddress ? `
+                  <div class="org-info">
+                    <p class="mb-1"><strong>Organization Address:</strong></p>
+                    <p class="mb-0 small">${donation.orgAddress}</p>
+                    ${donation.orgPhone ? `<p class="mb-0 small"><strong>Contact:</strong> ${donation.orgPhone}</p>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      donationsList.html(donationsHtml);
+      
+      // Add markers to map
+      addOrgMarkersToMap(donations);
+    });
+  }
+  
+  // Add organization markers to map
+  function addOrgMarkersToMap(donations) {
+    // Clear existing markers
+    orgMarkers.forEach(marker => donorMap.removeLayer(marker));
+    orgMarkers = [];
+    
+    const orgLocations = [];
+    
+    donations.forEach(donation => {
+      if (donation.orgLat && donation.orgLng) {
+        const marker = L.marker([donation.orgLat, donation.orgLng])
+          .addTo(donorMap)
+          .bindPopup(`
+            <div class="org-popup">
+              <h6>${donation.Organization}</h6>
+              <p class="mb-1"><strong>Your Donation:</strong></p>
+              <p class="mb-1">${donation.ItemName} (${donation.Quantity})</p>
+              <p class="mb-1"><strong>Address:</strong> ${donation.orgAddress}</p>
+              ${donation.orgPhone ? `<p class="mb-0"><strong>Phone:</strong> ${donation.orgPhone}</p>` : ''}
+            </div>
+          `);
+        
+        orgMarkers.push(marker);
+        orgLocations.push([donation.orgLat, donation.orgLng]);
+      }
+    });
+    
+    // Fit map to show all markers
+    if (orgLocations.length > 0) {
+      donorMap.fitBounds(orgLocations);
+    } else {
+      $('#donorMap').html('<div class="text-center p-4"><span class="material-symbols-outlined mb-2" style="font-size: 3rem; opacity: 0.5;">location_off</span><p>No organization location data available</p></div>');
+    }
+  }
+  
+  // Initialize map when page loads
+  setTimeout(initDonorMap, 1000);
+});
+</script>
+
+<!-- Notification Bell -->
+<div class="notification-container">
+  <div class="notification-bell" id="notificationBell">
+    <span class="material-symbols-outlined">notifications</span>
+    <span class="notification-count" id="notificationCount">0</span>
+  </div>
+  
+  <div class="notification-panel" id="notificationPanel">
+    <div class="notification-header">
+      <h6>Notifications</h6>
+      <button class="clear-btn" id="clearNotifications">Clear All</button>
+    </div>
+    <div class="notification-list" id="notificationList">
+      <!-- Notifications will appear here -->
+    </div>
+  </div>
+</div>
+
+<style>
+.notification-container {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  z-index: 1000;
+}
+
+.notification-bell {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 215, 0, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  border: 2px solid white;
+}
+
+.notification-bell:hover {
+  background: #ffd700;
+  transform: scale(1.1);
+}
+
+.notification-bell .material-symbols-outlined {
+  color: #333;
+  font-size: 24px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 350px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  display: none;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-panel.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notification-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 215, 0, 0.1);
+}
+
+.notification-header h6 {
+  margin: 0;
+  color: #333;
+  font-weight: bold;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.clear-btn:hover {
+  color: #333;
+}
+
+.notification-list {
+  padding: 10px;
+}
+
+.notification-item {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: white;
+  border-radius: 8px;
+  border-left: 4px solid #ffd700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.notification-item.success {
+  border-left-color: #28a745;
+}
+
+.notification-item.warning {
+  border-left-color: #ffc107;
+}
+
+.notification-item.info {
+  border-left-color: #17a2b8;
+}
+
+.notification-message {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.notification-time {
+  font-size: 11px;
+  color: #666;
+  margin-top: 5px;
+}
+
+.notification-item.read {
+  opacity: 0.7;
+  background: #f8f9fa;
+}
+
+.empty-notifications {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-style: italic;
+}
+</style>
+
+<script>
+class NotificationManager {
+  constructor() {
+    this.userType = 'donor'; // Hardcoded for donor pages
+    this.storageKey = `${this.userType}_notifications`;
+    this.notifications = JSON.parse(localStorage.getItem(this.storageKey)) || [];
+    this.init();
+  }
+
+  init() {
+    this.render();
+    this.setupEventListeners();
+    this.startPolling();
+  }
+
+  setupEventListeners() {
+    const bell = document.getElementById('notificationBell');
+    const clearBtn = document.getElementById('clearNotifications');
+    
+    if (bell) {
+      bell.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.togglePanel();
+      });
+    }
+    
+    if (clearBtn) {
+      clearBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.clearAll();
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.notification-container')) {
+        this.hidePanel();
+      }
+    });
+  }
+
+  togglePanel() {
+    const panel = document.getElementById('notificationPanel');
+    if (panel) {
+      panel.classList.toggle('show');
+    }
+  }
+
+  hidePanel() {
+    const panel = document.getElementById('notificationPanel');
+    if (panel) {
+      panel.classList.remove('show');
+    }
+  }
+
+  addNotification(message, type = 'info') {
+    const notification = {
+      id: Date.now(),
+      message: message,
+      type: type,
+      timestamp: new Date().toLocaleTimeString(),
+      read: false,
+      userType: this.userType
+    };
+
+    this.notifications.unshift(notification);
+    this.save();
+    this.render();
+    this.showDesktopNotification(message);
+  }
+
+  showDesktopNotification(message) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Feeding Hope", { 
+        body: message, 
+        icon: "/favicon.ico"
+      });
+    }
+  }
+
+  markAsRead(id) {
+    const notification = this.notifications.find(n => n.id === id);
+    if (notification) {
+      notification.read = true;
+      this.save();
+      this.render();
+    }
+  }
+
+  clearAll() {
+    this.notifications = [];
+    this.save();
+    this.render();
+  }
+
+  save() {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.notifications));
+    this.updateBadge();
+  }
+
+  updateBadge() {
+    const unreadCount = this.notifications.filter(n => !n.read).length;
+    const badge = document.getElementById('notificationCount');
+    if (badge) {
+      badge.textContent = unreadCount;
+      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+    }
+  }
+
+  render() {
+    const list = document.getElementById('notificationList');
+    if (!list) return;
+    
+    if (this.notifications.length === 0) {
+      list.innerHTML = '<div class="empty-notifications">No notifications yet</div>';
+    } else {
+      list.innerHTML = this.notifications.map(notification => `
+        <div class="notification-item ${notification.type} ${notification.read ? 'read' : ''}" 
+             onclick="notificationManager.markAsRead(${notification.id})">
+          <p class="notification-message">${notification.message}</p>
+          <div class="notification-time">${notification.timestamp}</div>
+        </div>
+      `).join('');
+    }
+    
+    this.updateBadge();
+  }
+
+  startPolling() {
+    // Check for updates every 30 seconds
+    setInterval(() => {
+      this.checkForUpdates();
+    }, 30000);
+
+    // Request notification permission
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+
+    // Initial check
+    this.checkForUpdates();
+  }
+
+  async checkForUpdates() {
+    try {
+      const response = await fetch('/get_donor_notifications');
+      const serverNotifications = await response.json();
+      
+      // Add new notifications from server
+      serverNotifications.forEach(serverNotif => {
+        const exists = this.notifications.some(localNotif => 
+          localNotif.id === serverNotif.id
+        );
+        
+        if (!exists) {
+          this.addNotification(serverNotif.message, serverNotif.type);
+        }
+      });
+    } catch (error) {
+      console.log('Error checking for updates:', error);
+    }
+  }
+}
+
+// Initialize notification manager
+const notificationManager = new NotificationManager();
+
+// Export for global access
+window.notificationManager = notificationManager;
+</script>
+
+</body>
+</html>

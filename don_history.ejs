@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation History</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Blurred background layer */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("https://i.ibb.co/k2szXKz/bg-img.jpg") center/cover no-repeat;
+      filter: blur(5px);
+      z-index: -2;
+    }
+
+    /* Subtle dark overlay for better readability */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.8) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #ffd700 !important;
+      letter-spacing: 1px;
+    }
+
+    .con {
+      display: flex;
+      align-items: center;
+    }
+
+    .profile-pic {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .container {
+      margin-top: 100px;
+      background-color: rgba(0, 0, 0, 0.55);
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    h3 {
+      text-align: center;
+      font-weight: bold;
+      color: #ffd700;
+      margin-bottom: 30px;
+    }
+
+    .connn {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      box-shadow: 0 0 5px gray;
+      margin: 1% 0;
+      padding: 2%;
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #fff;
+    }
+
+    .one-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 5px;
+    }
+
+    .one-item-one {
+      box-shadow: 1.3px 1.3px 3px gray;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .status_label {
+      height: 40px;
+      width: 120px;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: bold;
+      display: inline-block;
+      line-height: 40px;
+    }
+
+    .pending {
+      border: 2px solid gray;
+      color: gray;
+      background-color: rgba(128,128,128,0.1);
+    }
+
+    .accepted {
+      border: 2px solid #31ae2f;
+      color: #31ae2f;
+      background-color: rgba(49, 174, 47, 0.15);
+    }
+
+    .collected {
+      border: 2px solid #007bff;
+      color: #007bff;
+      background-color: rgba(0, 123, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">RESQMEAL</a>
+      <div class="con">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="profile" class="profile-pic">
+        <h5 style="color: #fff; margin-right: 10px;"><%= name %></h5>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasDarkNavbar">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">MENU</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+  <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+    <li class="nav-item">
+      <a class="nav-link active" href="/don_home">Home</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="/don_profile">Profile</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" href="/don_history" 
+         style="background-color: #ffd700; color: black; border-radius: 5px; padding-left: 20px;">
+        History
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/logout">Logout</a>
+    </li>
+  </ul>
+</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Donation History Section -->
+  <div class="container">
+    <h3>Your Donation History</h3>
+
+    <% ['Pending','Accepted','Collected'].forEach(status => { %>
+      <h5 style="margin-top:30px; color:#ffd700;"><%= status %> Donations</h5>
+      <% dataArr.don_his_data.filter(d => d.Status === status).forEach(donation => { %>
+        <div class="connn">
+  <div>
+    <p><b>Organization:</b> <%= donation.Organization || donation.Donate_to %></p>
+    <p><b>Donation Type:</b> <%= donation.Donation %></p>
+    <p><b>Item:</b> <%= donation.ItemName || donation.Item || donation.Items %></p>
+    <p><b>Quantity:</b> <%= donation.Quantity || donation.EachItem_Qty %></p>
+    <p><b>Date:</b> <%= donation.Date %></p>
+    
+    <% if (donation.Donor_address) { %>
+      <p><b>Your Address:</b> <%= donation.Donor_address %></p>
+    <% } %>
+  </div>
+  
+  <div style="text-align: right;">
+    <p><b>Date:</b> <%= donation.Date %></p>
+    <span class="status_label <%= donation.Status.toLowerCase() %>"><%= donation.Status %></span>
+    
+    <% if (donation.Collection_Time && donation.Status === 'Accepted') { %>
+      <p style="margin-top: 10px;"><b>Collection Time:</b> <%= donation.Collection_Time %></p>
+    <% } %>
+  </div>
+</div>
+      <% }) %>
+    <% }) %>
+  </div>
+ <!-- Notification Bell -->
+  <div class="notification-container">
+    <div class="notification-bell" id="notificationBell">
+      <span class="material-symbols-outlined">notifications</span>
+      <span class="notification-count" id="notificationCount">0</span>
+    </div>
+    
+    <div class="notification-panel" id="notificationPanel">
+      <div class="notification-header">
+        <h6>Notifications</h6>
+        <button class="clear-btn" id="clearNotifications">Clear All</button>
+      </div>
+      <div class="notification-list" id="notificationList">
+        <!-- Notifications will appear here -->
+      </div>
+    </div>
+  </div>
+
+  <style>
+  .notification-container {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    z-index: 1000;
+  }
+
+  .notification-bell {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 215, 0, 0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    border: 2px solid white;
+  }
+
+  .notification-bell:hover {
+    background: #ffd700;
+    transform: scale(1.1);
+  }
+
+  .notification-bell .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    color: #333;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: 'liga';
+}
+
+  .notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #dc3545;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  .notification-panel {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 350px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    display: none;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .notification-panel.show {
+    display: block;
+    animation: slideDown 0.3s ease;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .notification-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 215, 0, 0.1);
+  }
+
+  .notification-header h6 {
+    margin: 0;
+    color: #333;
+    font-weight: bold;
+  }
+
+  .clear-btn {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+
+  .clear-btn:hover {
+    color: #333;
+  }
+
+  .notification-list {
+    padding: 10px;
+  }
+
+  .notification-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .notification-item.success {
+    border-left-color: #28a745;
+  }
+
+  .notification-item.warning {
+    border-left-color: #ffc107;
+  }
+
+  .notification-item.info {
+    border-left-color: #17a2b8;
+  }
+
+  .notification-message {
+    font-size: 14px;
+    color: #333;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .notification-time {
+    font-size: 11px;
+    color: #666;
+    margin-top: 5px;
+  }
+
+  .notification-item.read {
+    opacity: 0.7;
+    background: #f8f9fa;
+  }
+
+  .empty-notifications {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-style: italic;
+  }
+  </style>
+
+  <script>
+  class NotificationManager {
+    constructor() {
+      this.userType = 'donor'; // Hardcoded for donor pages
+      this.storageKey = `${this.userType}_notifications`;
+      this.notifications = JSON.parse(localStorage.getItem(this.storageKey)) || [];
+      this.init();
+    }
+
+    init() {
+      this.render();
+      this.setupEventListeners();
+      this.startPolling();
+    }
+
+    setupEventListeners() {
+      const bell = document.getElementById('notificationBell');
+      const clearBtn = document.getElementById('clearNotifications');
+      
+      if (bell) {
+        bell.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.togglePanel();
+        });
+      }
+      
+      if (clearBtn) {
+        clearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.clearAll();
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.notification-container')) {
+          this.hidePanel();
+        }
+      });
+    }
+
+    togglePanel() {
+      const panel = document.getElementById('notificationPanel');
+      if (panel) {
+        panel.classList.toggle('show');
+      }
+    }
+
+    hidePanel() {
+      const panel = document.getElementById('notificationPanel');
+      if (panel) {
+        panel.classList.remove('show');
+      }
+    }
+
+    addNotification(message, type = 'info') {
+      const notification = {
+        id: Date.now(),
+        message: message,
+        type: type,
+        timestamp: new Date().toLocaleTimeString(),
+        read: false,
+        userType: this.userType
+      };
+
+      this.notifications.unshift(notification);
+      this.save();
+      this.render();
+      this.showDesktopNotification(message);
+    }
+
+    showDesktopNotification(message) {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Feeding Hope", { 
+          body: message, 
+          icon: "/favicon.ico"
+        });
+      }
+    }
+
+    markAsRead(id) {
+      const notification = this.notifications.find(n => n.id === id);
+      if (notification) {
+        notification.read = true;
+        this.save();
+        this.render();
+      }
+    }
+
+    clearAll() {
+      this.notifications = [];
+      this.save();
+      this.render();
+    }
+
+    save() {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.notifications));
+      this.updateBadge();
+    }
+
+    updateBadge() {
+      const unreadCount = this.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById('notificationCount');
+      if (badge) {
+        badge.textContent = unreadCount;
+        badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+      }
+    }
+
+    render() {
+      const list = document.getElementById('notificationList');
+      if (!list) return;
+      
+      if (this.notifications.length === 0) {
+        list.innerHTML = '<div class="empty-notifications">No notifications yet</div>';
+      } else {
+        list.innerHTML = this.notifications.map(notification => `
+          <div class="notification-item ${notification.type} ${notification.read ? 'read' : ''}" 
+               onclick="notificationManager.markAsRead(${notification.id})">
+            <p class="notification-message">${notification.message}</p>
+            <div class="notification-time">${notification.timestamp}</div>
+          </div>
+        `).join('');
+      }
+      
+      this.updateBadge();
+    }
+
+    startPolling() {
+      // Check for updates every 30 seconds
+      setInterval(() => {
+        this.checkForUpdates();
+      }, 30000);
+
+      // Request notification permission
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+
+      // Initial check
+      this.checkForUpdates();
+    }
+
+    async checkForUpdates() {
+      try {
+        const response = await fetch('/get_donor_notifications');
+        const serverNotifications = await response.json();
+        
+        // Add new notifications from server
+        serverNotifications.forEach(serverNotif => {
+          const exists = this.notifications.some(localNotif => 
+            localNotif.id === serverNotif.id
+          );
+          
+          if (!exists) {
+            this.addNotification(serverNotif.message, serverNotif.type);
+          }
+        });
+      } catch (error) {
+        console.log('Error checking for updates:', error);
+      }
+    }
+  }
+
+  // Initialize notification manager
+  const notificationManager = new NotificationManager();
+
+  // Export for global access
+  window.notificationManager = notificationManager;
+  </script>
+</body>
+</html>
